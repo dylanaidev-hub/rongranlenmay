@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.title">RỒNG RẮN LÊN MÂY — Chơi ngay trên trình duyệt</title>
+  <meta name="description" data-i18n-content="meta.desc" content="Sống lại ký ức tuổi thơ theo phong cách Cyberpunk! Né đạn, chặt đuôi Rồng và chinh phục Bảng Xếp Hạng Toàn Cầu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#050811',
+            space: '#0a0e1a',
+            cyan: '#00f3ff',
+            gold: '#ffc800',
+            crimson: '#ff0055',
+            neon: '#00ff66',
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            body: ['Rajdhani', 'sans-serif'],
+            mono: ['Share Tech Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --void: #050811;
+      --cyan: #00f3ff;
+      --gold: #ffc800;
+      --crimson: #ff0055;
+      --neon: #00ff66;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: #050811;
+      color: #d8e8f5;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Orbitron', sans-serif; }
+    .font-mono-tech { font-family: 'Share Tech Mono', monospace; }
+
+    .cyber-grid {
+      background-image:
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridDrift 26s linear infinite;
+      mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, black 15%, transparent 78%);
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 48px; }
+    }
+
+    .glow-cyan {
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 28px rgba(0, 243, 255, 0.28);
+    }
+
+    .glow-gold {
+      text-shadow: 0 0 10px rgba(255, 200, 0, 0.5), 0 0 24px rgba(255, 200, 0, 0.25);
+    }
+
+    .glow-mixed {
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.45), 0 0 24px rgba(255, 200, 0, 0.22);
+    }
+
+    .glass {
+      background: linear-gradient(145deg, rgba(12, 22, 42, 0.55), rgba(5, 8, 17, 0.75));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 243, 255, 0.16);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02) inset, 0 14px 40px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .glass-hover:hover {
+      border-color: rgba(0, 243, 255, 0.5);
+      box-shadow: 0 0 28px rgba(0, 243, 255, 0.14), 0 18px 48px rgba(0, 0, 0, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #00d4e0, #00f3ff 50%, #7af7ff);
+      color: #031018;
+      box-shadow: 0 0 22px rgba(0, 243, 255, 0.45), 0 0 48px rgba(0, 243, 255, 0.18);
+      animation: pulseCyan 2.4s ease-in-out infinite;
+    }
+
+    .btn-cyan:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 0 32px rgba(0, 243, 255, 0.7), 0 0 64px rgba(0, 243, 255, 0.28);
+    }
+
+    .btn-gold {
+      color: var(--gold);
+      border: 1px solid rgba(255, 200, 0, 0.6);
+      background: transparent;
+      box-shadow: 0 0 16px rgba(255, 200, 0, 0.12);
+    }
+
+    .btn-gold:hover {
+      background: rgba(255, 200, 0, 0.08);
+      box-shadow: 0 0 28px rgba(255, 200, 0, 0.28);
+      transform: translateY(-1px);
+    }
+
+    @keyframes pulseCyan {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 243, 255, 0.4), 0 0 40px rgba(0, 243, 255, 0.15); }
+      50% { box-shadow: 0 0 30px rgba(0, 243, 255, 0.7), 0 0 60px rgba(0, 243, 255, 0.28); }
+    }
+
+    .nav-link {
+      position: relative;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover::after { width: 100%; }
+
+    .ambient-orb {
+      filter: blur(80px);
+      animation: orbFloat 10s ease-in-out infinite;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.32; }
+      50% { transform: translate(18px, -14px) scale(1.08); opacity: 0.52; }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #mobileMenu {
+      transform: translateY(-120%);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    #mobileMenu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .badge-glow {
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.35), inset 0 0 12px rgba(0, 243, 255, 0.08);
+    }
+
+    .title-gradient {
+      background: linear-gradient(115deg, #00f3ff 0%, #7af7ff 35%, #ffc800 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.5)) drop-shadow(0 0 28px rgba(255, 200, 0, 0.25));
+    }
+
+    /* Features — scroll-driven stacking cards */
+    .poly-clip {
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+    }
+
+    #features-section {
+      position: relative;
+      height: 400vh;
+    }
+
+    .features-progress {
+      height: 3px;
+      width: 100%;
+      background: rgba(0, 243, 255, 0.12);
+      overflow: hidden;
+      clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 0 100%);
+    }
+
+    .features-progress > span {
+      display: block;
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #00f3ff, #00ff66);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.7);
+      transition: width 0.35s ease;
+    }
+
+    .features-stack {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      height: 460px;
+      margin-inline: auto;
+      isolation: isolate;
+    }
+
+    @media (min-width: 1024px) {
+      .features-stack { margin-left: auto; margin-right: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .features-stack { height: min(460px, 54vh); }
+    }
+
+    .feature-stack-card {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 2px;
+      transform-origin: center center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      will-change: transform, opacity;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .feature-stack-card.is-active {
+      pointer-events: auto;
+    }
+
+    .feature-stack-card.is-active.accent-crimson { filter: drop-shadow(0 0 22px rgba(255, 0, 85, 0.45)); }
+    .feature-stack-card.is-active.accent-gold { filter: drop-shadow(0 0 22px rgba(255, 200, 0, 0.4)); }
+    .feature-stack-card.is-active.accent-cyan { filter: drop-shadow(0 0 22px rgba(0, 243, 255, 0.45)); }
+    .feature-stack-card.is-active.accent-neon { filter: drop-shadow(0 0 22px rgba(0, 255, 102, 0.4)); }
+
+    .feature-stack-card.accent-crimson { background: linear-gradient(135deg, #ff0055, #ff4d88); }
+    .feature-stack-card.accent-gold { background: linear-gradient(135deg, #ffc800, #ffe066); }
+    .feature-stack-card.accent-cyan { background: linear-gradient(135deg, #00f3ff, #7af7ff); }
+    .feature-stack-card.accent-neon { background: linear-gradient(135deg, #00ff66, #66ff99); }
+
+    .poly-card-inner {
+      width: 100%;
+      height: 100%;
+      padding: 2rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background-color: rgba(10, 14, 26, 0.96);
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(0, 243, 255, 0.035) 31px, rgba(0, 243, 255, 0.035) 32px),
+        repeating-linear-gradient(90deg, transparent, transparent 31px, rgba(0, 243, 255, 0.035) 31px, rgba(0, 243, 255, 0.035) 32px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .mini-ticker {
+      mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    }
+
+    .mini-ticker-track {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      animation: miniTicker 14s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes miniTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .hazard-pulse {
+      animation: hazardPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes hazardPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; filter: drop-shadow(0 0 8px rgba(255, 0, 85, 0.6)); }
+      50% { transform: scale(1.12); opacity: 1; filter: drop-shadow(0 0 18px rgba(255, 0, 85, 0.95)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #features-section { height: auto !important; }
+      #features-section > .sticky {
+        position: relative !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 4rem 0;
+      }
+      .features-stack {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+      .feature-stack-card {
+        position: relative !important;
+        inset: auto !important;
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        height: auto;
+        min-height: 320px;
+      }
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(0, 243, 255, 0.05);
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.12);
+    }
+
+    .lang-switch button {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 0.45rem 0.55rem;
+      color: rgba(255, 255, 255, 0.45);
+      transition: color 0.2s ease, background 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .lang-switch button.active {
+      color: #00f3ff;
+      background: rgba(0, 243, 255, 0.14);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.55);
+    }
+
+    .lang-switch .divider {
+      width: 1px;
+      height: 1.1rem;
+      background: rgba(0, 243, 255, 0.3);
+    }
+
+    .lb-table-wrap {
+      border: 1px solid rgba(0, 243, 255, 0.28);
+      box-shadow:
+        0 0 30px rgba(0, 243, 255, 0.12),
+        inset 0 0 40px rgba(0, 243, 255, 0.03);
+    }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .lb-table thead th {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(0, 243, 255, 0.75);
+      padding: 0.9rem 0.75rem;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+      background: rgba(0, 243, 255, 0.04);
+      white-space: nowrap;
+    }
+
+    .lb-table tbody td {
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    .lb-table tbody tr:last-child td { border-bottom: none; }
+
+    .lb-row-1 {
+      background: linear-gradient(90deg, rgba(255, 200, 0, 0.16), rgba(255, 200, 0, 0.02));
+      box-shadow: inset 0 0 24px rgba(255, 200, 0, 0.08);
+    }
+
+    .lb-row-1 td { border-bottom-color: rgba(255, 200, 0, 0.25) !important; }
+
+    .lb-row-2 {
+      background: linear-gradient(90deg, rgba(192, 205, 220, 0.12), transparent);
+    }
+
+    .lb-row-3 {
+      background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), transparent);
+    }
+
+    .rank-gold { color: #ffc800; text-shadow: 0 0 12px rgba(255, 200, 0, 0.65); }
+    .rank-silver { color: #c8d4e0; text-shadow: 0 0 10px rgba(200, 212, 224, 0.45); }
+    .rank-bronze { color: #00f3ff; text-shadow: 0 0 10px rgba(0, 243, 255, 0.55); }
+
+    @media (max-width: 640px) {
+      .lb-table thead th,
+      .lb-table tbody td {
+        padding: 0.7rem 0.45rem;
+        font-size: 0.8rem;
+      }
+      .lb-table thead th { font-size: 0.55rem; letter-spacing: 0.08em; }
+      .lang-switch button { font-size: 9px; padding: 0.4rem 0.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="bg-void antialiased">
+  <div class="fixed inset-0 -z-20 bg-[radial-gradient(ellipse_at_top,_#101a33_0%,_#050811_55%,_#02040a_100%)]"></div>
+  <div class="fixed inset-0 -z-10 cyber-grid"></div>
+  <div class="fixed top-[-12%] left-[8%] w-[420px] h-[420px] rounded-full bg-cyan/20 ambient-orb -z-10"></div>
+  <div class="fixed bottom-[8%] right-[4%] w-[340px] h-[340px] rounded-full bg-crimson/15 ambient-orb -z-10" style="animation-delay:-4s;"></div>
+
+  <!-- HEADER -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <nav class="mt-3 flex items-center justify-between gap-2 sm:gap-3 rounded-2xl glass px-3 sm:px-6 py-3">
+        <a href="#hero" class="shrink-0 leading-tight min-w-0">
+          <span class="block font-display text-[10px] sm:text-sm font-bold tracking-[0.06em] text-cyan glow-cyan truncate" data-i18n="brand.name">RỒNG RẮN LÊN MÂY</span>
+          <span class="block font-display text-[9px] sm:text-xs font-semibold tracking-[0.22em] text-gold glow-gold mt-0.5">CYBER ARCADE</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-6 lg:gap-7 font-display text-xs tracking-[0.12em] text-white/70">
+          <a href="#tinh-nang" class="nav-link hover:text-cyan transition-colors" data-i18n="nav.features">Tính Năng</a>
+          <a href="#cau-chuyen" class="nav-link hover:text-cyan transition-colors" data-i18n="nav.story">Câu Chuyện</a>
+          <a href="#bang-xep-hang" class="nav-link hover:text-cyan transition-colors" data-i18n="nav.leaderboard">Bảng Xếp Hạng</a>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" data-lang="vi" class="lang-btn active" aria-pressed="true">🇻🇳 VIE</button>
+            <span class="divider" aria-hidden="true"></span>
+            <button type="button" data-lang="en" class="lang-btn" aria-pressed="false">🇬🇧 ENG</button>
+          </div>
+
+          <a
+            href="https://rong-ran-len-may.ai.studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-cyan font-display text-[10px] sm:text-xs font-bold tracking-[0.1em] px-2.5 sm:px-4 py-2.5 rounded-lg transition-all whitespace-nowrap"
+            data-i18n="nav.cta"
+          >
+            🎮 CHƠI NGAY
+          </a>
+          <button
+            id="menuBtn"
+            type="button"
+            class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-cyan/30 text-cyan"
+            data-i18n-aria="nav.menuAria"
+            aria-label="Mở menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden mx-4 mt-2 glass rounded-2xl px-5 py-5 space-y-4 font-display text-sm tracking-[0.12em]">
+      <a href="#tinh-nang" class="block text-white/80 hover:text-cyan" data-i18n="nav.features">Tính Năng</a>
+      <a href="#cau-chuyen" class="block text-white/80 hover:text-cyan" data-i18n="nav.story">Câu Chuyện</a>
+      <a href="#bang-xep-hang" class="block text-white/80 hover:text-cyan" data-i18n="nav.leaderboard">Bảng Xếp Hạng</a>
+      <a href="https://rong-ran-len-may.ai.studio" target="_blank" rel="noopener noreferrer" class="btn-cyan block text-center py-3 rounded-lg font-bold" data-i18n="nav.cta">🎮 CHƠI NGAY</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="relative min-h-[100svh] flex items-center justify-center pt-28 pb-16 sm:pt-32">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 w-full">
+        <div class="fade-up flex flex-col items-center text-center">
+          <div class="inline-flex items-center gap-2 rounded-full border border-cyan/50 bg-cyan/10 px-4 py-2 mb-6 badge-glow">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan shadow-[0_0_10px_#00f3ff]"></span>
+            <span class="font-mono-tech text-[10px] sm:text-xs tracking-[0.1em] text-cyan" data-i18n="hero.badge">
+              🔥 TRÒ CHƠI DÂN GIAN HỒI SINH TRONG DIỆN MẠO MỚI
+            </span>
+          </div>
+
+          <h1 class="font-display font-black leading-[1.05] text-[clamp(1.85rem,6.5vw,4.5rem)] tracking-tight title-gradient mb-5" data-i18n="hero.title">
+            RỒNG RẮN LÊN MÂY
+          </h1>
+
+          <p class="font-display text-[clamp(0.75rem,2.1vw,1.15rem)] font-semibold tracking-[0.04em] text-white/90 leading-snug mb-5 max-w-3xl" style="text-shadow: 0 0 10px rgba(0,243,255,0.35);" data-i18n="hero.subtitle">
+            BẠN ĐỦ NHANH TAY ĐỂ TRẢM RỒNG NÉ ĐẠN?
+          </p>
+
+          <p class="max-w-2xl text-base sm:text-lg md:text-xl text-white/70 leading-relaxed font-medium mb-9" data-i18n="hero.desc">
+            Sống lại ký ức tuổi thơ theo phong cách Cyberpunk cực cuốn! Luồn lách giữa cơn mưa đạn lửa, chặt đuôi Rồng Thần và xướng tên bạn trên Bảng Xếp Hạng Toàn Cầu ngay trên trình duyệt.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+            <a
+              href="https://rong-ran-len-may.ai.studio"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-cyan font-display text-sm sm:text-base font-extrabold tracking-[0.1em] px-7 py-4 rounded-xl text-center transition-all w-full sm:w-auto"
+              data-i18n="hero.ctaPrimary"
+            >
+              🎮 CHƠI NGAY - MIỄN PHÍ
+            </a>
+            <a
+              href="https://www.youtube.com/watch?v=8F00WypQqLs"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold font-display text-sm sm:text-base font-bold tracking-[0.1em] px-7 py-4 rounded-xl text-center transition-all w-full sm:w-auto"
+              data-i18n="hero.ctaSecondary"
+            >
+              🎬 XEM DEMO
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES — SCROLL-DRIVEN STACKING CARDS -->
+    <section id="features-section" class="relative" style="height: 400vh;" aria-label="Highlight Features">
+      <div id="tinh-nang" class="sticky top-0 h-screen w-full flex items-center overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 w-full pt-24 pb-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- LEFT ~40% -->
+            <aside class="lg:col-span-5">
+              <p class="font-mono-tech text-xs tracking-[0.22em] text-cyan/70 mb-3" data-i18n="features.eyebrow">KHÁM PHÁ GAMEPLAY</p>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-white glow-cyan tracking-[0.06em] mb-4" data-i18n="features.title">
+                TÍNH NĂNG NỔI BẬT
+              </h2>
+              <p class="text-white/60 text-base sm:text-lg leading-relaxed mb-8 max-w-md" data-i18n="features.desc">
+                Cuộn chuột để khám phá những trận đấu nghẹt thở và kỹ năng bá đạo đang chờ bạn.
+              </p>
+
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <span class="font-mono-tech text-sm tracking-[0.16em] text-cyan glow-cyan" id="feature-progress-text">01 / 04</span>
+                <span class="font-mono-tech text-[10px] tracking-[0.16em] text-white/40" data-i18n="features.scrollHint">CUỘN XUỐNG ↓</span>
+              </div>
+              <div class="features-progress" aria-hidden="true">
+                <span id="featProgressBar"></span>
+              </div>
+            </aside>
+
+            <!-- RIGHT ~60% -->
+            <div class="lg:col-span-7">
+              <div class="features-stack" id="featuresStack">
+                <article class="feature-stack-card poly-clip accent-crimson is-active" data-stack-index="0">
+                  <div class="poly-card-inner poly-clip">
+                    <div class="flex items-start justify-between gap-3 mb-5">
+                      <h3 class="font-display text-xl sm:text-2xl font-bold text-crimson tracking-wide leading-snug" style="text-shadow:0 0 14px rgba(255,0,85,0.45);" data-i18n="features.c1.title">
+                        01 / RỒNG THẦN NỔI GIẬN – NÉ ĐẠN NGHẸT THỞ
+                      </h3>
+                      <div class="hazard-pulse shrink-0 w-14 h-14 border border-crimson/60 bg-crimson/10 flex items-center justify-center" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="text-crimson">
+                          <path d="M12 3L2 21h20L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                          <path d="M12 10v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                          <circle cx="12" cy="18" r="1.2" fill="currentColor"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <p class="text-white/75 leading-relaxed text-base sm:text-lg mt-auto" data-i18n="features.c1.desc">
+                      Luyện phản xạ đỉnh cao! Né tránh đạn lửa dồn dập và Tia Laser hủy diệt từ Boss Rồng. Tìm đúng Khúc Đuôi Xanh để chặt và nhận ngay điểm thưởng + thời gian sinh tồn!
+                    </p>
+                    <div class="mt-7 flex flex-wrap gap-2">
+                      <span class="font-mono-tech text-[10px] tracking-wider px-2.5 py-1 border border-crimson/40 text-crimson/90">NÉ ĐẠN</span>
+                      <span class="font-mono-tech text-[10px] tracking-wider px-2.5 py-1 border border-neon/40 text-neon/90">ĐUÔI XANH</span>
+                      <span class="font-mono-tech text-[10px] tracking-wider px-2.5 py-1 border border-gold/40 text-gold/90">THƯỞNG</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="feature-stack-card poly-clip accent-gold" data-stack-index="1">
+                  <div class="poly-card-inner poly-clip">
+                    <div class="font-mono-tech text-gold/35 text-5xl font-bold mb-2" aria-hidden="true">02</div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-gold tracking-wide leading-snug mb-4 glow-gold" data-i18n="features.c2.title">
+                      02 / BỘ KỸ NĂNG BÁ ĐẠO – LẬT NGƯỢC THẾ CỜ
+                    </h3>
+                    <p class="text-white/75 leading-relaxed text-base sm:text-lg mt-auto" data-i18n="features.c2.desc">
+                      Kích hoạt Lướt Siêu Tốc [DASH] né đạn nguy cấp, Đóng Băng [SLOW] ngưng đọng thời gian, thả Bom Choáng [BOMB] và nhặt Ngọc Đồng Hồ để cứu giờ cấp tốc!
+                    </p>
+                    <div class="mt-7 flex flex-wrap gap-2">
+                      <span class="font-mono-tech text-[10px] tracking-wider px-2.5 py-1 border border-cyan/40 text-cyan/90">DASH</span>
+                      <span class="font-mono-tech text-[10px] tracking-wider px-2.5 py-1 border border-gold/40 text-gold/90">SLOW</span>
+                      <span class="font-mono-tech text-[10px] tracking-wider px-2.5 py-1 border border-crimson/40 text-crimson/90">BOMB</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="feature-stack-card poly-clip accent-cyan" data-stack-index="2">
+                  <div class="poly-card-inner poly-clip">
+                    <div class="font-mono-tech text-cyan/35 text-5xl font-bold mb-2" aria-hidden="true">03</div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-cyan tracking-wide leading-snug mb-4 glow-cyan" data-i18n="features.c3.title">
+                      03 / MỞ WEB CHƠI NGAY – MƯỢT TRÊN MỌI THIẾT BỊ
+                    </h3>
+                    <p class="text-white/75 leading-relaxed text-base sm:text-lg mt-auto" data-i18n="features.c3.desc">
+                      Không cần tải app, không cần chờ đợi! Vuốt Joystick cực đầm tay trên điện thoại hoặc bấm phím cực nhạy trên máy tính. Chơi mượt mà mọi lúc mọi nơi!
+                    </p>
+                    <div class="mt-7 flex flex-wrap gap-2">
+                      <span class="font-mono-tech text-[10px] tracking-wider px-2.5 py-1 border border-cyan/40 text-cyan/90">MOBILE</span>
+                      <span class="font-mono-tech text-[10px] tracking-wider px-2.5 py-1 border border-cyan/40 text-cyan/90">PC</span>
+                      <span class="font-mono-tech text-[10px] tracking-wider px-2.5 py-1 border border-cyan/40 text-cyan/90">MIỄN PHÍ</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="feature-stack-card poly-clip accent-neon" data-stack-index="3">
+                  <div class="poly-card-inner poly-clip">
+                    <div class="flex items-center justify-between gap-3 mb-3">
+                      <div class="font-mono-tech text-neon/35 text-5xl font-bold" aria-hidden="true">04</div>
+                      <span class="inline-flex items-center gap-2 border border-neon/40 bg-neon/10 px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em] text-neon">
+                        <span class="w-1.5 h-1.5 rounded-full bg-neon animate-pulse shadow-[0_0_8px_#00ff66]"></span>
+                        <span data-i18n="card.live">TOP 1 LIVE</span>
+                      </span>
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-neon tracking-wide leading-snug mb-4" style="text-shadow:0 0 12px rgba(0,255,102,0.4);" data-i18n="features.c4.title">
+                      04 / CHINH PHỤC BẢNG VÀNG – TRỞ THÀNH HUYỀN THOẠI
+                    </h3>
+                    <p class="text-white/75 leading-relaxed text-base sm:text-lg" data-i18n="features.c4.desc">
+                      Thách thức bạn bè và hàng ngàn người chơi khác! Khi bạn chiếm Top 1, tên của bạn sẽ lập tức xướng lên trên màn hình của tất cả người chơi toàn cầu!
+                    </p>
+                    <div class="mt-auto pt-5 border-t border-neon/20 mini-ticker overflow-hidden">
+                      <div class="mini-ticker-track font-mono-tech text-[11px] text-neon/80 tracking-wider">
+                        <span>🏆 TOP 1 · NEON_DUNGSI · 248,900 ĐIỂM</span>
+                        <span>🏆 TOP 1 · NEON_DUNGSI · 248,900 ĐIỂM</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORIGIN STORY -->
+    <section id="cau-chuyen" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="text-center mb-10 sm:mb-12 fade-up">
+          <p class="font-mono-tech text-xs tracking-[0.2em] text-gold/80 mb-3" data-i18n="story.eyebrow">CÂU CHUYỆN</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white glow-mixed leading-snug" data-i18n="story.title">
+            Từ Buổi Chiều Xóm Cũ Đến Thế Giới Cyberpunk
+          </h2>
+        </div>
+
+        <div class="glass rounded-2xl p-7 sm:p-10 fade-up relative overflow-hidden">
+          <div class="absolute -top-8 -left-2 font-display text-9xl text-cyan/10 select-none leading-none">“</div>
+          <p class="relative text-base sm:text-lg md:text-xl text-white/80 leading-relaxed font-medium" data-i18n="story.text">
+            Bạn còn nhớ những buổi chiều hè thơ ấu, khi cả đám trẻ con hò reo nối đuôi nhau chơi Rồng Rắn Lên Mây? Niềm vui đơn giản là chạy thật nhanh để không bị bắt. Tựa game này được tạo ra để đưa bạn trở về ký ức tuổi thơ tuyệt đẹp đó, nhưng khoác lên mình ánh đèn Neon sôi động và những trận Boss Fight vô cùng kịch tính!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP 10 LEADERBOARD -->
+    <section id="bang-xep-hang" class="relative py-16 sm:py-24">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="text-center mb-10 fade-up">
+          <p class="font-mono-tech text-xs tracking-[0.22em] text-neon/80 mb-3" style="text-shadow:0 0 10px rgba(0,255,102,0.35);" data-i18n="lb.eyebrow">
+            TOP 10 TOÀN CẦU
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white glow-cyan tracking-[0.06em] mb-3" data-i18n="lb.title">
+            BẢNG XẾP HẠNG TOP 10
+          </h2>
+          <p class="text-white/55 text-base sm:text-lg max-w-2xl mx-auto" data-i18n="lb.desc">
+            Ai nhanh tay nhất sẽ lên đỉnh! Chiếm Top 1 để tên bạn được xướng lên trên mọi màn hình.
+          </p>
+        </div>
+
+        <div class="fade-up glass lb-table-wrap rounded-2xl overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-cyan/20">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-neon animate-pulse shadow-[0_0_8px_#00ff66]"></span>
+              <span id="lbStatus" class="font-mono-tech text-[10px] sm:text-xs tracking-[0.14em] text-white/60">ĐANG TẢI…</span>
+            </div>
+            <span class="font-mono-tech text-[10px] sm:text-xs text-cyan/60 tracking-wider" data-i18n="lb.meta">TOP 10 · LIVE</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="lb-table" data-i18n-aria="lb.tableAria" aria-label="Bảng xếp hạng Top 10">
+              <thead>
+                <tr>
+                  <th class="text-left w-[18%]" data-i18n="lb.col.rank">HẠNG</th>
+                  <th class="text-left w-[42%]" data-i18n="lb.col.name">DŨNG SĨ</th>
+                  <th class="text-right w-[22%]" data-i18n="lb.col.score">ĐIỂM SỐ</th>
+                  <th class="text-right w-[18%]" data-i18n="lb.col.wave">MÀN CHƠI</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="cong-dong" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="text-center mb-12 sm:mb-14 fade-up">
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white glow-gold tracking-[0.06em]" data-i18n="reviews.title">
+            CỘNG ĐỒNG NÓI GÌ?
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+          <blockquote class="glass glass-hover rounded-2xl p-6 sm:p-7 fade-up">
+            <p class="text-white/80 text-base sm:text-lg leading-relaxed mb-5" data-i18n="reviews.r1.text">
+              "Né đạn ở màn Boss đau tim thật sự — tay lạnh hết cả người!"
+            </p>
+            <footer class="font-display text-xs tracking-[0.1em] text-cyan">
+              — Minh Tuấn <span class="text-white/40" data-i18n="reviews.r1.role">(Game thủ)</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="glass glass-hover rounded-2xl p-6 sm:p-7 fade-up" style="transition-delay:0.08s;">
+            <p class="text-white/80 text-base sm:text-lg leading-relaxed mb-5" data-i18n="reviews.r2.text">
+              "Chơi trên điện thoại siêu đã, joystick vuốt đầm tay khỏi bàn luôn."
+            </p>
+            <footer class="font-display text-xs tracking-[0.1em] text-gold">
+              — Hoàng Nam <span class="text-white/40" data-i18n="reviews.r2.role">(Mobile Gamer)</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="glass glass-hover rounded-2xl p-6 sm:p-7 fade-up" style="transition-delay:0.16s;">
+            <p class="text-white/80 text-base sm:text-lg leading-relaxed mb-5" data-i18n="reviews.r3.text">
+              "Từ trò chơi dân gian thành trận Boss Fight kịch tính — nghiện luôn!"
+            </p>
+            <footer class="font-display text-xs tracking-[0.1em] text-neon">
+              — <span data-i18n="reviews.r3.by">Cộng đồng</span> <span class="text-white/50">#AIRiserVietnam</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 text-center fade-up">
+        <div class="glass rounded-3xl px-6 py-12 sm:px-12 sm:py-16 relative overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(0,243,255,0.12),transparent_55%)]"></div>
+          <h2 class="relative font-display text-2xl sm:text-4xl md:text-[2.6rem] font-black leading-tight glow-mixed text-white mb-4" data-i18n="final.title">
+            SẴN SÀNG THỬ THÁCH PHẢN XẠ CỦA BẠN?
+          </h2>
+          <p class="relative text-white/65 text-base sm:text-lg mb-8 max-w-xl mx-auto" data-i18n="final.desc">
+            Chơi ngay trên trình duyệt — Hoàn toàn miễn phí, không cần đăng ký!
+          </p>
+          <a
+            href="https://rong-ran-len-may.ai.studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative inline-flex btn-cyan font-display text-sm sm:text-lg font-extrabold tracking-[0.1em] px-8 py-4 sm:px-10 sm:py-5 rounded-xl transition-all"
+            data-i18n="final.cta"
+          >
+            🎮 BẮT ĐẦU TRẢI NGHIỆM NGAY
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-cyan/10 py-10 sm:py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+        <div>
+          <p class="font-display text-sm font-bold tracking-[0.1em] text-cyan glow-cyan" data-i18n="brand.name">RỒNG RẮN LÊN MÂY</p>
+          <p class="font-display text-xs tracking-[0.2em] text-gold glow-gold mt-1">CYBER ARCADE</p>
+        </div>
+        <div class="flex flex-wrap gap-4 text-sm font-display tracking-wider">
+          <a href="#tinh-nang" class="text-white/60 hover:text-cyan transition-colors" data-i18n="nav.features">Tính Năng</a>
+          <a href="#cau-chuyen" class="text-white/60 hover:text-cyan transition-colors" data-i18n="nav.story">Câu Chuyện</a>
+          <a href="#bang-xep-hang" class="text-white/60 hover:text-cyan transition-colors" data-i18n="nav.leaderboard">Bảng Xếp Hạng</a>
+          <a href="https://rong-ran-len-may.ai.studio" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-cyan transition-colors" data-i18n="footer.play">Chơi Game</a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs sm:text-sm text-white/40 font-medium mb-6">
+        <span>#RongRanLenMay</span>
+        <span>#IndieGame</span>
+        <span>#PlayNow</span>
+        <span>#VietnamCulture</span>
+        <span>#CyberArcade</span>
+      </div>
+
+      <p class="text-sm text-white/45" data-i18n="footer.credit">
+        Làm với ❤️ bởi Tùng.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      limit,
+      onSnapshot,
+    } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js';
+
+    /* ===================== i18n ===================== */
+    const I18N = {
+      vi: {
+        'meta.title': 'RỒNG RẮN LÊN MÂY — Chơi ngay trên trình duyệt',
+        'meta.desc': 'Sống lại ký ức tuổi thơ theo phong cách Cyberpunk! Né đạn, chặt đuôi Rồng và chinh phục Bảng Xếp Hạng Toàn Cầu.',
+        'brand.name': 'RỒNG RẮN LÊN MÂY',
+        'nav.features': 'Tính Năng',
+        'nav.story': 'Câu Chuyện',
+        'nav.leaderboard': 'Bảng Xếp Hạng',
+        'nav.cta': '🎮 CHƠI NGAY',
+        'nav.menuAria': 'Mở menu',
+        'hero.badge': '🔥 TRÒ CHƠI DÂN GIAN HỒI SINH TRONG DIỆN MẠO MỚI',
+        'hero.title': 'RỒNG RẮN LÊN MÂY',
+        'hero.subtitle': 'BẠN ĐỦ NHANH TAY ĐỂ TRẢM RỒNG NÉ ĐẠN?',
+        'hero.desc': 'Sống lại ký ức tuổi thơ theo phong cách Cyberpunk cực cuốn! Luồn lách giữa cơn mưa đạn lửa, chặt đuôi Rồng Thần và xướng tên bạn trên Bảng Xếp Hạng Toàn Cầu ngay trên trình duyệt.',
+        'hero.ctaPrimary': '🎮 CHƠI NGAY - MIỄN PHÍ',
+        'hero.ctaSecondary': '🎬 XEM DEMO',
+        'features.eyebrow': 'KHÁM PHÁ GAMEPLAY',
+        'features.title': 'TÍNH NĂNG NỔI BẬT',
+        'features.desc': 'Cuộn chuột để khám phá những trận đấu nghẹt thở và kỹ năng bá đạo đang chờ bạn.',
+        'features.scrollHint': 'CUỘN XUỐNG ↓',
+        'features.c1.title': '01 / RỒNG THẦN NỔI GIẬN – NÉ ĐẠN NGHẸT THỞ',
+        'features.c1.desc': 'Luyện phản xạ đỉnh cao! Né tránh đạn lửa dồn dập và Tia Laser hủy diệt từ Boss Rồng. Tìm đúng Khúc Đuôi Xanh để chặt và nhận ngay điểm thưởng + thời gian sinh tồn!',
+        'features.c2.title': '02 / BỘ KỸ NĂNG BÁ ĐẠO – LẬT NGƯỢC THẾ CỜ',
+        'features.c2.desc': 'Kích hoạt Lướt Siêu Tốc [DASH] né đạn nguy cấp, Đóng Băng [SLOW] ngưng đọng thời gian, thả Bom Choáng [BOMB] và nhặt Ngọc Đồng Hồ để cứu giờ cấp tốc!',
+        'features.c3.title': '03 / MỞ WEB CHƠI NGAY – MƯỢT TRÊN MỌI THIẾT BỊ',
+        'features.c3.desc': 'Không cần tải app, không cần chờ đợi! Vuốt Joystick cực đầm tay trên điện thoại hoặc bấm phím cực nhạy trên máy tính. Chơi mượt mà mọi lúc mọi nơi!',
+        'features.c4.title': '04 / CHINH PHỤC BẢNG VÀNG – TRỞ THÀNH HUYỀN THOẠI',
+        'features.c4.desc': 'Thách thức bạn bè và hàng ngàn người chơi khác! Khi bạn chiếm Top 1, tên của bạn sẽ lập tức xướng lên trên màn hình của tất cả người chơi toàn cầu!',
+        'story.eyebrow': 'CÂU CHUYỆN',
+        'story.title': 'Từ Buổi Chiều Xóm Cũ Đến Thế Giới Cyberpunk',
+        'story.text': 'Bạn còn nhớ những buổi chiều hè thơ ấu, khi cả đám trẻ con hò reo nối đuôi nhau chơi Rồng Rắn Lên Mây? Niềm vui đơn giản là chạy thật nhanh để không bị bắt. Tựa game này được tạo ra để đưa bạn trở về ký ức tuổi thơ tuyệt đẹp đó, nhưng khoác lên mình ánh đèn Neon sôi động và những trận Boss Fight vô cùng kịch tính!',
+        'lb.eyebrow': 'TOP 10 TOÀN CẦU',
+        'lb.title': 'BẢNG XẾP HẠNG TOP 10',
+        'lb.desc': 'Ai nhanh tay nhất sẽ lên đỉnh! Chiếm Top 1 để tên bạn được xướng lên trên mọi màn hình.',
+        'lb.col.rank': 'HẠNG',
+        'lb.col.name': 'DŨNG SĨ',
+        'lb.col.score': 'ĐIỂM SỐ',
+        'lb.col.wave': 'MÀN CHƠI',
+        'lb.tableAria': 'Bảng xếp hạng Top 10',
+        'lb.empty': 'CHƯA CÓ AI LÊN BẢNG — HÃY LÀ DŨNG SĨ ĐẦU TIÊN!',
+        'lb.status.loading': 'ĐANG TẢI…',
+        'lb.status.live': 'ĐANG CẬP NHẬT TRỰC TIẾP',
+        'lb.status.demo': 'BẢNG MẪU',
+        'lb.status.empty': 'TRỐNG',
+        'lb.meta': 'TOP 10 · LIVE',
+        'reviews.title': 'CỘNG ĐỒNG NÓI GÌ?',
+        'reviews.r1.text': '"Né đạn ở màn Boss đau tim thật sự — tay lạnh hết cả người!"',
+        'reviews.r1.role': '(Game thủ)',
+        'reviews.r2.text': '"Chơi trên điện thoại siêu đã, joystick vuốt đầm tay khỏi bàn luôn."',
+        'reviews.r2.role': '(Mobile Gamer)',
+        'reviews.r3.text': '"Từ trò chơi dân gian thành trận Boss Fight kịch tính — nghiện luôn!"',
+        'reviews.r3.by': 'Cộng đồng',
+        'final.title': 'SẴN SÀNG THỬ THÁCH PHẢN XẠ CỦA BẠN?',
+        'final.desc': 'Chơi ngay trên trình duyệt — Hoàn toàn miễn phí, không cần đăng ký!',
+        'final.cta': '🎮 BẮT ĐẦU TRẢI NGHIỆM NGAY',
+        'footer.play': 'Chơi Game',
+        'footer.credit': 'Làm với ❤️ bởi Tùng.',
+        'card.live': 'TOP 1 LIVE',
+      },
+      en: {
+        'meta.title': 'RỒNG RẮN LÊN MÂY — Play Free in Your Browser',
+        'meta.desc': 'Relive a childhood folk game in cyberpunk style! Dodge bullets, slash the dragon tail, and climb the global leaderboard.',
+        'brand.name': 'RỒNG RẮN LÊN MÂY',
+        'nav.features': 'Features',
+        'nav.story': 'Story',
+        'nav.leaderboard': 'Leaderboard',
+        'nav.cta': '🎮 PLAY NOW',
+        'nav.menuAria': 'Open menu',
+        'hero.badge': '🔥 AN ANCIENT LEGEND REBORN',
+        'hero.title': 'RỒNG RẮN LÊN MÂY',
+        'hero.subtitle': "CAN YOU SURVIVE THE DRAGON'S FURY?",
+        'hero.desc': 'Relive childhood memories with a thrilling cyberpunk twist! Weave through a storm of fireballs, sever the Divine Dragon’s tail, and claim your name on the Global Leaderboard — right in your browser.',
+        'hero.ctaPrimary': '🎮 PLAY NOW - FREE',
+        'hero.ctaSecondary': '🎬 WATCH DEMO',
+        'features.eyebrow': 'GAMEPLAY HIGHLIGHTS',
+        'features.title': 'HIGHLIGHT FEATURES',
+        'features.desc': 'Scroll to uncover heart-pounding battles and overpowered skills waiting for you.',
+        'features.scrollHint': 'SCROLL ↓',
+        'features.c1.title': '01 / DIVINE DRAGON RAGES — DODGE OR DIE',
+        'features.c1.desc': 'Train elite reflexes! Dodge relentless fireballs and devastating lasers from the Boss Dragon. Find the Green Tail, cut it, and earn bonus points + survival time!',
+        'features.c2.title': '02 / OVERPOWERED SKILLS — FLIP THE FIGHT',
+        'features.c2.desc': 'Trigger Dash to escape danger, Slow to freeze time, drop a Stun Bomb, and grab Time Orbs for an emergency extra seconds!',
+        'features.c3.title': '03 / OPEN THE WEB & PLAY — ANY DEVICE',
+        'features.c3.desc': 'No app download. No waiting. Smooth joystick on mobile, snappy keyboard on desktop. Play anywhere, anytime!',
+        'features.c4.title': '04 / CONQUER THE GOLD BOARD — BECOME A LEGEND',
+        'features.c4.desc': 'Challenge friends and thousands of players! Hit Top 1 and your name gets announced on every player’s screen worldwide!',
+        'story.eyebrow': 'THE STORY',
+        'story.title': 'A Childhood Memory Reimagined',
+        'story.text': 'Do you remember those summer afternoons when the whole neighborhood kids chained together shouting Rồng Rắn Lên Mây? The joy was simple — run fast so you don’t get caught. This game brings you back to that beautiful memory, now glowing with neon lights and intense Boss Fights!',
+        'lb.eyebrow': 'GLOBAL TOP 10',
+        'lb.title': 'TOP 10 LEADERBOARD',
+        'lb.desc': 'Only the fastest rise to the top! Claim Top 1 and get your name shouted on every screen.',
+        'lb.col.rank': 'RANK',
+        'lb.col.name': 'HERO',
+        'lb.col.score': 'SCORE',
+        'lb.col.wave': 'STAGE',
+        'lb.tableAria': 'Top 10 Leaderboard',
+        'lb.empty': 'NO ONE ON THE BOARD YET — BE THE FIRST HERO!',
+        'lb.status.loading': 'LOADING…',
+        'lb.status.live': 'LIVE UPDATES',
+        'lb.status.demo': 'SAMPLE BOARD',
+        'lb.status.empty': 'EMPTY',
+        'lb.meta': 'TOP 10 · LIVE',
+        'reviews.title': 'WHAT PLAYERS SAY',
+        'reviews.r1.text': '"Boss stage dodging is pure heart-attack energy — my hands went cold!"',
+        'reviews.r1.role': '(Gamer)',
+        'reviews.r2.text': '"Mobile play feels amazing — the joystick sticks perfectly."',
+        'reviews.r2.role': '(Mobile Gamer)',
+        'reviews.r3.text': '"From folk game to intense Boss Fight — I’m hooked!"',
+        'reviews.r3.by': 'Community',
+        'final.title': 'READY TO TEST YOUR REFLEXES?',
+        'final.desc': 'Play instantly in your browser — totally free, no sign-up needed!',
+        'final.cta': '🎮 START PLAYING NOW',
+        'footer.play': 'Play Game',
+        'footer.credit': 'Made with ❤️ by Tùng.',
+        'card.live': 'TOP 1 LIVE',
+      },
+    };
+
+    const LANG_KEY = 'rrlm-lang';
+    let currentLang = localStorage.getItem(LANG_KEY) || 'vi';
+    if (!I18N[currentLang]) currentLang = 'vi';
+
+    function t(key) {
+      return I18N[currentLang][key] ?? I18N.vi[key] ?? key;
+    }
+
+    function applyI18n(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        const val = t(key);
+        if (val != null) el.textContent = val;
+      });
+
+      document.querySelectorAll('[data-i18n-content]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-content');
+        const val = t(key);
+        if (val != null) el.setAttribute('content', val);
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria');
+        const val = t(key);
+        if (val != null) el.setAttribute('aria-label', val);
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      // Re-render leaderboard empty/status copy if needed
+      if (window.__lbCache) {
+        renderLeaderboard(window.__lbCache.players, window.__lbCache.sourceKey);
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        if (lang && lang !== currentLang) applyI18n(lang);
+      });
+    });
+
+    /* ===================== Firebase Leaderboard ===================== */
+    const firebaseConfig = {
+      apiKey: 'AIzaSyCxcTmlMtv7mOFFwFRbptsgqmPS204gkms',
+      authDomain: 'rong-ran-len-may.firebaseapp.com',
+      projectId: 'rong-ran-len-may',
+      storageBucket: 'rong-ran-len-may.firebasestorage.app',
+      messagingSenderId: '1066282388814',
+      appId: '1:1066282388814:web:df52cd5948406b37b0a21f',
+      measurementId: 'G-KHKW79QF94',
+    };
+
+    const MOCK_LEADERBOARD = [
+      { nickname: 'NEON_THAYTHUOC', score: 248900, wave: 9 },
+      { nickname: 'CYBER_XOMLANG', score: 211340, wave: 8 },
+      { nickname: 'RAN_NEON_99', score: 198760, wave: 8 },
+      { nickname: 'GOLD_JOYSTICK', score: 176220, wave: 7 },
+      { nickname: 'DASH_KID_VN', score: 154880, wave: 7 },
+      { nickname: 'LASER_DODGER', score: 142100, wave: 6 },
+      { nickname: 'TAIL_SLAYER', score: 131550, wave: 6 },
+      { nickname: 'SLOW_MO_PRO', score: 120880, wave: 6 },
+      { nickname: 'BOMB_RIDER', score: 109420, wave: 5 },
+      { nickname: 'FOLK_PIXEL', score: 98560, wave: 5 },
+    ];
+
+    const tbody = document.getElementById('leaderboardBody');
+    const statusEl = document.getElementById('lbStatus');
+    const fmt = (n) => Number(n || 0).toLocaleString(currentLang === 'en' ? 'en-US' : 'vi-VN');
+
+    function rowClass(rank) {
+      if (rank === 1) return 'lb-row-1';
+      if (rank === 2) return 'lb-row-2';
+      if (rank === 3) return 'lb-row-3';
+      return '';
+    }
+
+    function rankClass(rank) {
+      if (rank === 1) return 'rank-gold';
+      if (rank === 2) return 'rank-silver';
+      if (rank === 3) return 'rank-bronze';
+      return 'text-white/45';
+    }
+
+    function nameClass(rank) {
+      if (rank === 1) return 'text-gold font-semibold';
+      if (rank === 2) return 'text-slate-200 font-semibold';
+      if (rank === 3) return 'text-cyan font-semibold';
+      return 'text-white/90';
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function statusLabel(sourceKey) {
+      if (sourceKey === 'live') return t('lb.status.live');
+      if (sourceKey === 'empty') return t('lb.status.empty');
+      if (sourceKey === 'loading') return t('lb.status.loading');
+      if (sourceKey && sourceKey.startsWith('demo')) return `${t('lb.status.demo')} · ${sourceKey.replace('demo:', '')}`;
+      return sourceKey || t('lb.status.live');
+    }
+
+    function renderLeaderboard(players, sourceKey) {
+      window.__lbCache = { players, sourceKey };
+      if (!tbody) return;
+      const rows = (players || []).slice(0, 10);
+      const locale = currentLang === 'en' ? 'en-US' : 'vi-VN';
+
+      if (!rows.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="text-center text-white/45 py-8 font-mono-tech text-xs tracking-wider">
+              ${t('lb.empty')}
+            </td>
+          </tr>`;
+        if (statusEl) statusEl.textContent = statusLabel(sourceKey || 'empty');
+        return;
+      }
+
+      tbody.innerHTML = rows.map((p, i) => {
+        const rank = i + 1;
+        const nick = p.nickname || p.name || p.playerName || 'ANONYMOUS';
+        const score = p.score ?? 0;
+        const wave = p.wave ?? p.level ?? '—';
+        return `
+          <tr class="${rowClass(rank)}">
+            <td class="font-display font-bold ${rankClass(rank)}">
+              ${rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : ''} #${rank}
+            </td>
+            <td class="font-display tracking-wide truncate max-w-[180px] sm:max-w-none ${nameClass(rank)}">${escapeHtml(String(nick))}</td>
+            <td class="text-right font-display font-bold text-cyan tabular-nums">${Number(score).toLocaleString(locale)}</td>
+            <td class="text-right font-mono-tech text-white/70 tabular-nums">${escapeHtml(String(wave))}</td>
+          </tr>`;
+      }).join('');
+
+      if (statusEl) statusEl.textContent = statusLabel(sourceKey || 'live');
+    }
+
+    function useMockFallback(reason) {
+      renderLeaderboard(MOCK_LEADERBOARD, `demo:${reason}`);
+    }
+
+    if (statusEl) statusEl.textContent = t('lb.status.loading');
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const q = query(collection(db, 'leaderboard'), orderBy('score', 'desc'), limit(10));
+
+      onSnapshot(
+        q,
+        (snapshot) => {
+          const players = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+          renderLeaderboard(players, players.length ? 'live' : 'empty');
+        },
+        (err) => {
+          console.warn('[Leaderboard] Firestore error:', err);
+          useMockFallback('OFFLINE');
+        }
+      );
+    } catch (err) {
+      console.warn('[Leaderboard] Init failed:', err);
+      useMockFallback('OFFLINE');
+    }
+
+    /* Features scroll-driven stacking cards */
+    const featProgressBar = document.getElementById('featProgressBar');
+    const reduceStackMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateFeatureStackCards() {
+      const section = document.getElementById('features-section');
+      if (!section) return;
+
+      const cards = document.querySelectorAll('.feature-stack-card');
+      const indicator = document.getElementById('feature-progress-text');
+      const numCards = cards.length;
+      if (!numCards) return;
+
+      if (reduceStackMotion) {
+        cards.forEach((card) => {
+          card.classList.add('is-active');
+          card.style.transform = 'none';
+          card.style.opacity = '1';
+          card.style.zIndex = '1';
+        });
+        if (indicator) indicator.textContent = `${String(numCards).padStart(2, '0')} / ${String(numCards).padStart(2, '0')}`;
+        if (featProgressBar) featProgressBar.style.width = '100%';
+        return;
+      }
+
+      const rect = section.getBoundingClientRect();
+      const totalScroll = section.offsetHeight - window.innerHeight;
+      let progress = totalScroll > 0 ? -rect.top / totalScroll : 0;
+      progress = Math.max(0, Math.min(1, progress));
+
+      // Determine active index (0 to 3)
+      let activeIndex = Math.floor(progress * numCards);
+      if (activeIndex >= numCards) activeIndex = numCards - 1;
+
+      cards.forEach((card, i) => {
+        const isActive = i === activeIndex;
+        card.classList.toggle('is-active', isActive);
+
+        if (isActive) {
+          card.style.transform = 'translateY(0px) scale(1)';
+          card.style.opacity = '1';
+          card.style.zIndex = '40';
+        } else if (i < activeIndex) {
+          // Slide previous cards up & out
+          card.style.transform = 'translateY(-100px) scale(0.95)';
+          card.style.opacity = '0';
+          card.style.zIndex = String(i);
+        } else {
+          // Keep next cards scaled down behind
+          card.style.transform = 'translateY(30px) scale(0.92)';
+          card.style.opacity = '0';
+          card.style.zIndex = String(numCards - i);
+        }
+      });
+
+      if (indicator) {
+        indicator.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(numCards).padStart(2, '0')}`;
+      }
+      if (featProgressBar) {
+        featProgressBar.style.width = `${((activeIndex + 1) / numCards) * 100}%`;
+      }
+    }
+
+    let stackTicking = false;
+    window.addEventListener('scroll', () => {
+      if (stackTicking) return;
+      stackTicking = true;
+      requestAnimationFrame(() => {
+        updateFeatureStackCards();
+        stackTicking = false;
+      });
+    }, { passive: true });
+    window.addEventListener('resize', updateFeatureStackCards, { passive: true });
+    updateFeatureStackCards();
+
+    /* Mobile menu */
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu?.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* Scroll reveal */
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+
+    /* Apply saved language on boot */
+    applyI18n(currentLang);
+  </script>
+</body>
+</html>
